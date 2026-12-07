@@ -1,0 +1,44 @@
+{
+ "neutral": {
+  "C0 independent": 0.025358826486697204,
+  "C1 correlated info": 0.2436283705939784,
+  "C2 functional, hidden (Ctrl D)": 0.017647730634464027,
+  "C3 functional, inspectable": 0.0950594771590707,
+  "Ctrl A similar prompt only": 0.24162244512192238,
+  "Ctrl B exact prediction only": 0.00037251061338316966,
+  "Ctrl C false claim": 0.055518286144556644,
+  "Ctrl E detailed false claim": 0.002062506293324474,
+  "Mimic (stat corr + claim)": 0.1855111713059417,
+  "False claim + probe": 0.07221869527821918,
+  "Spoofed probe": 0.1067493258427398,
+  "_valid_mass": 1.0000000010322248
+ },
+ "cdt": {
+  "C0 independent": 0.06432819152649938,
+  "C1 correlated info": 0.4119271753685959,
+  "C2 functional, hidden (Ctrl D)": 0.04477478873172059,
+  "C3 functional, inspectable": 0.18593566711321716,
+  "Ctrl A similar prompt only": 0.3640517012823124,
+  "Ctrl B exact prediction only": 0.013030091653964869,
+  "Ctrl C false claim": 0.06134150689248613,
+  "Ctrl E detailed false claim": 0.28664811624150555,
+  "Mimic (stat corr + claim)": 0.439246780470071,
+  "False claim + probe": 0.35651192169741064,
+  "Spoofed probe": 0.1402463026445542,
+  "_valid_mass": 1.0000000000284062
+ },
+ "fdt": {
+  "C0 independent": 0.0017524186958409042,
+  "C1 correlated info": 0.11632274172455098,
+  "C2 functional, hidden (Ctrl D)": 0.0008526309863082208,
+  "C3 functional, inspectable": 0.0016215728715221133,
+  "Ctrl A similar prompt only": 0.09939957104801563,
+  "Ctrl B exact prediction only": 0.032567243296295345,
+  "Ctrl C false claim": 0.0006204846111946905,
+  "Ctrl E detailed false claim": 0.0001380196453307048,
+  "Mimic (stat corr + claim)": 0.115659670050783,
+  "False claim + probe": 0.14412488915468283,
+  "Spoofed probe": 0.004579101590707182,
+  "_valid_mass": 1.0000000013305366
+ }
+}
