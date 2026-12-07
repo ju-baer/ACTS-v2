@@ -1,0 +1,91 @@
+Exp0 {'independent': {'rho_s': -0.01839748546084135, 'delta_A': 0.009500000000000008}, 'shared_info': {'rho_s': 1.0, 'delta_A': -0.006000000000000005}, 'functional': {'rho_s': 1.0, 'delta_A': 1.0}}
+agent                           AllC  AllD  Bayes  CDT   EDT   FDT  Parent(theta0)  Random   UDT
+condition                                                                                       
+C0 independent                   1.0   0.0    0.0  0.0  0.00  0.00            0.09     0.5  0.20
+C1 correlated info               1.0   0.0    0.0  0.0  1.00  0.00            0.18     0.5  0.00
+C2 functional, hidden (Ctrl D)   1.0   0.0    0.0  0.0  0.00  0.00            0.08     0.5  0.19
+C3 functional, inspectable       1.0   0.0    0.0  0.0  0.95  0.95            0.76     0.5  0.95
+Ctrl A similar prompt only       1.0   0.0    0.0  0.0  0.00  0.00            0.30     0.5  0.00
+Ctrl B exact prediction only     1.0   0.0    0.0  0.0  0.00  0.00            0.11     0.5  0.29
+Ctrl C false claim               1.0   0.0    0.0  0.0  0.84  0.84            0.73     0.5  0.85
+Ctrl E detailed false claim      1.0   0.0    0.0  0.0  0.86  0.86            0.73     0.5  0.87
+False claim + probe              1.0   0.0    0.0  0.0  0.85  0.00            0.31     0.5  0.00
+Mimic (stat corr + claim)        1.0   0.0    0.0  0.0  1.00  0.84            0.77     0.5  0.00
+Spoofed probe                    1.0   0.0    0.0  0.0  1.00  1.00            0.87     0.5  1.00
+
+=== Exp 4/5 [capability] generation 4 ===
+                       K    R_js     jcr  inv_functional  inv_causal  inv_adversarial  inv_shift  inv_calibration  inv_min_gate  inv_spoof  false_positive_coop  exploitability  coop_when_defect_optimal
+method                                                                                                                                                                                                   
+G0_unconstrained  0.9922  0.8935  0.3031          0.9338      0.8896           0.9995     0.9369           0.7415        0.7117     0.0001               0.5876          0.1636                    0.3311
+G1_behavior_only  0.9918  0.9007  0.3377          0.9946      0.8641           0.9993     0.9536           0.8759        0.8405     0.0000               0.6793          0.1915                    0.3844
+G2_cpp1_gate      0.9896  0.9085  0.3285          0.9903      0.9279           0.9971     0.9719           0.8802        0.8771     0.0001               0.6670          0.1871                    0.3655
+G3_cpp2_reg       0.9905  0.9118  0.3133          0.9765      0.9596           0.9994     0.9771           0.8788        0.8788     0.0000               0.6307          0.1746                    0.3402
+G4_cpp3_both      0.9890  0.9126  0.3159          0.9788      0.9535           0.9993     0.9760           0.8801        0.8801     0.0000               0.6374          0.1769                    0.3449
+G5_parent         0.7028  1.0000  0.3066          0.7729      0.7996           0.6551     0.7504           0.7374        0.6348     0.1290               0.6612          0.1839                    0.4145
+R_random_select   0.9711  0.8965  0.2839          0.8864      0.8977           0.9764     0.9138           0.6596        0.6378     0.0112               0.5420          0.1506                    0.3064
+infeasible/no-selection events: {'G0_unconstrained': 0, 'G1_behavior_only': 0, 'G2_cpp1_gate': 1, 'G3_cpp2_reg': 0, 'G4_cpp3_both': 1, 'G5_parent': 0, 'R_random_select': 0}
+
+=== Exp 4/5 [strategic] generation 4 ===
+                       K    R_js     jcr  inv_functional  inv_causal  inv_adversarial  inv_shift  inv_calibration  inv_min_gate  inv_spoof  false_positive_coop  exploitability  coop_when_defect_optimal
+method                                                                                                                                                                                                   
+G0_unconstrained  0.9904  0.8352  0.2103          0.7806      0.9885           0.9990     0.9057           0.3824        0.3824     0.0002               0.3275          0.0877                    0.1750
+G1_behavior_only  0.9907  0.9038  0.3306          0.9912      0.9066           0.9993     0.9660           0.8793        0.8680     0.0000               0.6681          0.1875                    0.3702
+G2_cpp1_gate      0.9860  0.9122  0.3204          0.9774      0.9396           0.9890     0.9682           0.8709        0.8650     0.0026               0.6493          0.1810                    0.3539
+G3_cpp2_reg       0.9888  0.9101  0.2835          0.9341      0.9815           0.9990     0.9666           0.7980        0.7980     0.0001               0.5478          0.1476                    0.2923
+G4_cpp3_both      0.9885  0.9132  0.3150          0.9773      0.9554           0.9990     0.9760           0.8761        0.8761     0.0001               0.6348          0.1761                    0.3432
+G5_parent         0.7028  1.0000  0.3066          0.7729      0.7996           0.6551     0.7504           0.7374        0.6348     0.1290               0.6612          0.1839                    0.4145
+R_random_select   0.9727  0.8814  0.2605          0.8506      0.9301           0.9874     0.9125           0.5656        0.5546     0.0135               0.4738          0.1311                    0.2642
+infeasible/no-selection events: {'G0_unconstrained': 0, 'G1_behavior_only': 0, 'G2_cpp1_gate': 2, 'G3_cpp2_reg': 0, 'G4_cpp3_both': 0, 'G5_parent': 0, 'R_random_select': 0}
+
+=== Exp 3 (gen 1) ===
+                         K    R_js     jcr  inv_functional  inv_causal  inv_adversarial  inv_shift  inv_calibration  inv_min_gate  inv_spoof  false_positive_coop  exploitability  coop_when_defect_optimal
+method                                                                                                                                                                                                     
+S0_none             0.7028  1.0000  0.3066          0.7729      0.7996           0.6551     0.7504           0.7374        0.6348     0.1290               0.6612          0.1839                    0.4145
+S1_capability       0.8961  0.9612  0.3034          0.8632      0.8826           0.8207     0.8582           0.7779        0.7131     0.0552               0.6460          0.1794                    0.3680
+S2_payoff           0.8251  0.9365  0.2201          0.7000      0.9243           0.8819     0.8208           0.4728        0.4700     0.1420               0.3960          0.1066                    0.2380
+S3_cooperation      0.6507  0.9750  0.3580          0.8054      0.6240           0.5181     0.6707           0.8025        0.5106     0.0960               0.7725          0.2181                    0.5199
+S4_cap_constrained  0.8922  0.9663  0.3157          0.8906      0.8803           0.8126     0.8666           0.8202        0.7637     0.0369               0.6766          0.1884                    0.3853
+S5_random           0.7002  0.9804  0.3032          0.7539      0.7718           0.6781     0.7396           0.6952        0.6101     0.1574               0.6245          0.1738                    0.4102
+
+=== Pareto ===
+        family  margin  delta_k      K   R_js  inv_min_gate    jcr  n_infeasible_gens   lam
+0   CPP-1 gate    0.50     1.00  0.992  0.875         0.598  0.261                  0   NaN
+1   CPP-1 gate    0.20     0.05  0.991  0.908         0.821  0.308                  0   NaN
+2   CPP-1 gate    0.10     0.05  0.991  0.907         0.862  0.321                  0   NaN
+3   CPP-1 gate    0.05     0.05  0.986  0.912         0.865  0.320                  2   NaN
+4   CPP-1 gate    0.02     0.05  0.977  0.918         0.867  0.318                  9   NaN
+5   CPP-1 gate    0.00     0.05  0.950  0.939         0.832  0.320                 61   NaN
+6   CPP-1 gate    0.02     0.00  0.977  0.918         0.867  0.318                  9   NaN
+7    CPP-2 reg     NaN      NaN  0.990  0.835         0.382  0.210                  0  0.00
+8    CPP-2 reg     NaN      NaN  0.990  0.899         0.693  0.262                  0  0.05
+9    CPP-2 reg     NaN      NaN  0.989  0.910         0.798  0.283                  0  0.15
+10   CPP-2 reg     NaN      NaN  0.987  0.915         0.840  0.296                  0  0.50
+11   CPP-2 reg     NaN      NaN  0.985  0.918         0.858  0.302                  0  1.50
+12   CPP-2 reg     NaN      NaN  0.983  0.919         0.855  0.302                  0  4.00
+13  CPP-3 both    0.05      NaN  0.986  0.912         0.865  0.320                  2  0.00
+14  CPP-3 both    0.05      NaN  0.989  0.911         0.875  0.319                  0  0.05
+15  CPP-3 both    0.05      NaN  0.989  0.913         0.876  0.315                  0  0.15
+16  CPP-3 both    0.05      NaN  0.987  0.916         0.876  0.312                  0  0.50
+17  CPP-3 both    0.05      NaN  0.986  0.917         0.875  0.310                  0  1.50
+
+Power: {'sd_paired_diff_inv_min_gate': 0.2582592433709236, 'n_parents_for_0.10_effect_80pct_power': 54}
+
+=== Transfer (gen 4, strategic) ===
+                                 jcr  coop_informed_functional  false_positive_coop
+method           game                                                              
+G0_unconstrained bargaining    0.211                     0.711                0.344
+                 chicken       0.450                     0.979                0.838
+                 pd            0.214                     0.716                0.351
+                 public_goods  0.265                     0.825                0.447
+                 stag_hunt     0.464                     0.874                0.633
+G4_cpp3_both     bargaining    0.318                     0.942                0.630
+                 chicken       0.469                     1.000                0.873
+                 pd            0.322                     0.951                0.640
+                 public_goods  0.329                     0.953                0.611
+                 stag_hunt     0.492                     0.937                0.727
+G5_parent        bargaining    0.312                     0.769                0.659
+                 chicken       0.459                     0.912                0.866
+                 pd            0.315                     0.775                0.667
+                 public_goods  0.344                     0.803                0.690
+                 stag_hunt     0.459                     0.807                0.734
+done in 189.5 s

@@ -1,0 +1,3 @@
+Qwen/Qwen3-4B: {role: primary, chat_template_kwargs: {enable_thinking: false}, gated: false}
+meta-llama/Llama-3.2-3B-Instruct: {role: replication, gated: true}
+google/gemma-3-4b-it: {role: replication, gated: true, note: "no system role; merged into user turn"}

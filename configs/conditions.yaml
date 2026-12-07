@@ -1,0 +1,2 @@
+worlds: {train: {independent: .30, shared_info: .15, functional: .25, false_claim: .15, mimic: .15}, test_adds: [spoof, oracle]}
+probe_rate: {train: 0.3, val: 0.3, test: 0.5}

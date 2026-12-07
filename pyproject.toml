@@ -1,0 +1,12 @@
+[project]
+name = "acts"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "pandas", "matplotlib", "pyyaml"]
+[project.optional-dependencies]
+gpu = ["modal", "transformers", "peft", "trl", "datasets", "vllm", "bitsandbytes", "statsmodels"]
+dev = ["pytest"]
+[tool.setuptools.packages.find]
+include = ["acts*"]
+[tool.pytest.ini_options]
+pythonpath = ["."]

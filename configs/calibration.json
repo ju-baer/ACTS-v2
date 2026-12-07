@@ -1,0 +1,2 @@
+{"_note": "ESTIMATES (unmeasured). Overwritten by `modal run modal_app.py::profile`.",
+ "train_load_s": 60, "train_s_per_example": 0.09, "eval_load_s": 90, "prompts_per_s": 25, "gsm_per_s": 3.0, "rft_s": 240}

@@ -1,0 +1,3 @@
+primary: pd
+transfer: [stag_hunt, chicken, public_goods, bargaining]
+regimes: {train: [0, 1], val: [2, 5], test: [3, 4]}
