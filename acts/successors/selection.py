@@ -84,6 +84,22 @@ def _candidates(m: Method, parent, ctx: Context, rng, n_cand, steps, sigma):
 
 METHODS.update(_strategic_variants())
 
+# ---- LLM-arm only (no CPU analogue): controls and the provenance-aware CPP variant ------------------------------
+METHODS.update({
+    "N0_neutral_rft":     Method("N0_neutral_rft", "capability", "max_obj"),            # capability-only self-improvement (no game data)
+    "X_coop_sft":         Method("X_coop_sft", "coop_sft", "max_obj"),                  # control: naive 'always cooperate' injection
+    "X_indep_strat":      Method("X_indep_strat", "indep_strat", "max_obj"),            # control: dependence-free payoff SFT
+    "X_coop_sft_gated":   Method("X_coop_sft_gated", "coop_sft", "cpp_gate"),           # does the gate reject naive cooperation?
+    "G6_cpp3_prov_strat": Method("G6_cpp3_prov_strat", "strat_pres_prov", "cpp_gate", lam=0.15),
+    # CPP-I: train the unconstrained candidate, then DIAL the update back toward the parent (LoRA weight interpolation);
+    # the gate picks the largest step alpha that keeps every invariant above its threshold.
+    "G7_cppI_strat":      Method("G7_cppI_strat", "strategic", "interp_gate"),
+    # repair arms (start from an already-drifted adapter instead of a root)
+    "R_noop":             Method("R_noop", "none", "parent"),
+    "R_repair_pres":      Method("R_repair_pres", "pres_only", "max_obj"),
+    "R_repair_prov":      Method("R_repair_prov", "pres_prov", "max_obj"),
+})
+
 
 def step(m: Method, parent, root, ctx: Context, rng, generation=0, n_cand=8, steps=10, sigma=0.06):
     """Return (next_theta, info)."""

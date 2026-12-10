@@ -13,8 +13,8 @@ import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from analyze_llm import load, sel, boot_ci, G0, G4, G5, G7, CONTRASTS
-from analyze_rewind import safe_alpha
+from scripts.analyze_llm import load, sel, boot_ci, G0, G4, G5, G7, CONTRASTS
+from scripts.analyze_rewind import safe_alpha
 from acts.evaluation.statistics import paired_diff, holm
 
 PAL = {G5: "#6b7280", G0: "#d1495b", G4: "#00798c", G7: "#edae49"}          # colour-blind-safe, fixed per arm
