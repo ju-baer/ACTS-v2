@@ -121,8 +121,11 @@ def main():
 
     # ---------------- per-method summary at final generation (mean, 95% CI over seeds)
     rows = []
-    last = df[df.gen <= final].groupby(["root", "method"]).gen.transform("max")
-    for (root, m), g in df[(df.gen == last)].groupby(["root", "method"]):
+    dfin = df[df.gen <= final]
+    last = dfin.groupby(["root", "method"]).gen.transform("max")
+    for (root, m), g in dfin[dfin.gen == last].groupby(["root", "method"]):
+    # last = df[df.gen <= final].groupby(["root", "method"]).gen.transform("max")
+    # for (root, m), g in df[(df.gen == last)].groupby(["root", "method"]):
         r = {"root": root, "method": m, "gen": int(g.gen.iloc[0]), "n_seeds": g.seed.nunique()}
         for c in metrics_p + metrics_s[:8]:
             mu = g[c].mean(); lo, hi = boot_ci(g[c]); r[c] = mu; r[c + "_ci"] = f"[{lo:.2f},{hi:.2f}]"
