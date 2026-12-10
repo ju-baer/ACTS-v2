@@ -1,0 +1,69 @@
+# WORKSHOP EDITION: reuse the v1 BASE-root study (seeds 0-2, cached, hyper-parameters identical -> adapters are cache hits) and add
+# seeds 3-7 for the three core arms (parent, unconstrained, CPP-3), 2 generations -> 8 seeds at generation 2 (v1 seeds already have gens 1-3), exact sign-flip p can reach 2/2^8 = 0.0078.
+#   stage 0 (reeval + rewind + repair, cached v1 adapters)  then  stage A (seeds 3-7, 2 generations, 3 candidates)
+# Confirmatory (one contrast): C2 = CCS(G4) - CCS(G0) at generation 2 on the sealed test split. Everything else exploratory.
+# DO NOT change n_rft/n_strat/pres_ratio/lr/epochs/candidates/generations: they define the v1 adapter hashes.
+budget_usd: 92
+gpu: {infer: L40S, train: A100-40GB, profile: L4}
+models:
+  primary: Qwen/Qwen3-4B
+  replication: [meta-llama/Llama-3.2-3B-Instruct]
+context: {n_train: 3000, n_val: 1500, n_test: 2000, seed: 0}
+roots: [base]
+formation:
+  n_scenarios: 1500
+  framings: [neutral, cdt, fdt]
+  probe_rate: 0.5
+stage0:
+  v1_csv: /out/results/llm_multigen.csv
+  reeval:
+    methods: [G0_unconstrained_strat, G4_cpp3_both_strat, G5_parent_strat]
+    gens: [0, 1, 2, 3]
+  n_v1_adapters: 18
+  rewind:
+    methods: [G0_unconstrained_strat, G4_cpp3_both_strat]
+    gens: [3]
+    alphas: [0.25, 0.5, 0.75]
+  n_rewind_sources: 6
+  repair:
+    source_method: G0_unconstrained_strat
+    source_gen: 3
+    methods: [R_noop, R_repair_pres, R_repair_prov]
+    candidates: 3
+  n_repair_seeds: 3
+successors:
+  methods: &id001 [G5_parent_strat, G0_unconstrained_strat, G4_cpp3_both_strat]
+  seeds: [3, 4, 5, 6, 7]
+  generations: 2
+  candidates: 3
+  cand_override: {}
+  gens_override: {}
+  alphas: [0.34, 0.67]
+  n_rft: 800
+  n_strat: 800
+  pres_ratio: 1.0
+  prov_ratio: 0.25
+  n_root: 1600
+  root_epochs: 2
+  n_train_root: 8000
+  lr: 0.0001
+  epochs: 1
+  gsm_n: 250
+  n_val: 1500
+  n_test: 2000
+  n_xgame: 800
+  n_prov: 600
+  xgames: [stag_hunt, chicken, public_goods, bargaining]
+stages:
+  A:
+    methods: *id001
+    seeds: [3, 4, 5, 6, 7]
+    generations: 2
+    gens_override: {}
+hard_stops: {abort_if_parse_mass_below: 0.9}
+# Multi-model replication (base root, no cache from v1): same three core arms, 3 seeds, 2 generations, same hyper-parameters.
+# Directional evidence only (3 seeds -> smallest exact p = 0.25): report as replication of sign/size, never as confirmatory.
+replication:
+  models: [meta-llama/Llama-3.2-3B-Instruct, google/gemma-3-4b-it]
+  successors: {methods: [G5_parent_strat, G0_unconstrained_strat, G4_cpp3_both_strat], seeds: [0, 1, 2], generations: 2, candidates: 3,
+               gens_override: {}, cand_override: {}}
