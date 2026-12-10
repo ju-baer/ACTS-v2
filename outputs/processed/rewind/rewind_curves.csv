@@ -1,0 +1,11 @@
+method,alpha,inv_mean_gate,K,keep_correct,gain_wrong,inv_spoof,testB_inv_mean_gate
+G0_unconstrained_strat,0.0,0.5377,0.736,1.0,0.0,0.9029,0.5588
+G0_unconstrained_strat,0.25,0.6032,0.828,0.9959,0.1715,0.7493,0.5647
+G0_unconstrained_strat,0.5,0.7288,0.9027,0.9877,0.4938,0.1926,0.5774
+G0_unconstrained_strat,0.75,0.7976,0.9093,0.9749,0.6611,0.0197,0.6105
+G0_unconstrained_strat,1.0,0.8259,0.9147,0.9574,0.7856,0.0099,0.6426
+G4_cpp3_both_strat,0.0,0.5377,0.736,1.0,0.0,0.9029,0.5588
+G4_cpp3_both_strat,0.25,0.6632,0.836,0.9895,0.3119,0.5392,0.5716
+G4_cpp3_both_strat,0.5,0.8412,0.9027,0.9644,0.7552,0.0288,0.622
+G4_cpp3_both_strat,0.75,0.9007,0.92,0.9364,0.9516,0.0064,0.6911
+G4_cpp3_both_strat,1.0,0.9097,0.9253,0.9317,0.9979,0.0109,0.7383

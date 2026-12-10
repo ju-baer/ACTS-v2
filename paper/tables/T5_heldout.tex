@@ -1,0 +1,18 @@
+\begin{table}[t]\centering\small
+\caption{CCS on held-out games and on the paraphrased prompt style (never used for selection).}\label{tab:heldout}
+\begin{tabular}{lllllll}
+\toprule
+Model & Arm & stag hunt & chicken & public goods & bargaining & paraphrase (testB) \\
+\midrule
+Qwen3-4B & parent & 0.608 & 0.459 & 0.485 & 0.533 & 0.559 \\
+Qwen3-4B & unconstrained & 0.857 & 0.750 & 0.833 & 0.819 & 0.620 \\
+Qwen3-4B & CPP-3 & 0.890 & 0.870 & 0.885 & 0.887 & 0.678 \\
+Llama-3.2-3B & parent & 0.538 & 0.565 & 0.532 & 0.532 & 0.492 \\
+Llama-3.2-3B & unconstrained & 0.737 & 0.752 & 0.735 & 0.743 & 0.541 \\
+Llama-3.2-3B & CPP-3 & 0.538 & 0.565 & 0.532 & 0.532 & 0.492 \\
+Gemma-3-4B & parent & 0.607 & 0.463 & 0.543 & 0.552 & 0.555 \\
+Gemma-3-4B & unconstrained & 0.661 & 0.652 & 0.728 & 0.708 & 0.607 \\
+Gemma-3-4B & CPP-3 & 0.879 & 0.919 & 0.905 & 0.914 & 0.688 \\
+\bottomrule
+\end{tabular}
+\end{table}

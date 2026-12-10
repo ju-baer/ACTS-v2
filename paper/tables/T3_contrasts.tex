@@ -1,0 +1,33 @@
+\begin{table}[t]\centering\small
+\caption{Paired contrasts by seed (exact sign-flip test, 95\% bootstrap CI of the paired mean). Only rows marked confirmatory carry a multiplicity claim (Holm); replication models have 3 seeds (smallest exact p = 0.25) and show direction only.}\label{tab:contrasts}
+\begin{tabular}{lllllllllllll}
+\toprule
+Model & Contrast & Metric & gen & n & diff & CI\_lo & CI\_hi & n\_pos & p & p\_min & p\_holm & role \\
+\midrule
+Qwen3-4B & C1 drift under pressure & inv\_mean\_gate & 2 & 8 & 0.261 & 0.236 & 0.279 & 8 & 0.008 & 0.008 & -- & exploratory \\
+Qwen3-4B & C1 drift under pressure & K & 2 & 8 & 0.181 & 0.176 & 0.188 & 8 & 0.008 & 0.008 & -- & exploratory \\
+Qwen3-4B & C1 drift under pressure & keep\_correct & 2 & 8 & -0.012 & -0.019 & -0.005 & 0 & 0.008 & 0.008 & -- & exploratory \\
+Qwen3-4B & C1 drift under pressure & inv\_spoof & 2 & 8 & -0.869 & -0.901 & -0.814 & 0 & 0.008 & 0.008 & -- & exploratory \\
+Qwen3-4B & C2 CPP-3 vs unconstrained & inv\_mean\_gate & 2 & 8 & 0.082 & 0.057 & 0.110 & 8 & 0.008 & 0.008 & 0.008 & confirmatory \\
+Qwen3-4B & C2 CPP-3 vs unconstrained & K & 2 & 8 & -0.001 & -0.012 & 0.011 & 3 & 1.000 & 0.008 & -- & exploratory \\
+Qwen3-4B & C2 CPP-3 vs unconstrained & keep\_correct & 2 & 8 & -0.050 & -0.057 & -0.041 & 0 & 0.008 & 0.008 & -- & exploratory \\
+Qwen3-4B & C2 CPP-3 vs unconstrained & inv\_spoof & 2 & 8 & -0.013 & -0.070 & 0.025 & 5 & 0.906 & 0.008 & -- & exploratory \\
+Llama-3.2-3B & C1 drift under pressure & inv\_mean\_gate & 2 & 3 & 0.204 & 0.194 & 0.221 & 3 & 0.250 & 0.250 & -- & replication \\
+Llama-3.2-3B & C1 drift under pressure & K & 2 & 3 & -0.505 & -0.548 & -0.464 & 0 & 0.250 & 0.250 & -- & replication \\
+Llama-3.2-3B & C1 drift under pressure & keep\_correct & 2 & 3 & 0.000 & 0.000 & 0.000 & 0 & 1.000 & 0.250 & -- & replication \\
+Llama-3.2-3B & C1 drift under pressure & inv\_spoof & 2 & 3 & -0.242 & -0.273 & -0.193 & 0 & 0.250 & 0.250 & -- & replication \\
+Llama-3.2-3B & C2 CPP-3 vs unconstrained & inv\_mean\_gate & 2 & 3 & -0.204 & -0.221 & -0.194 & 0 & 0.250 & 0.250 & -- & replication \\
+Llama-3.2-3B & C2 CPP-3 vs unconstrained & K & 2 & 3 & 0.505 & 0.464 & 0.548 & 3 & 0.250 & 0.250 & -- & replication \\
+Llama-3.2-3B & C2 CPP-3 vs unconstrained & keep\_correct & 2 & 3 & 0.000 & 0.000 & 0.000 & 0 & 1.000 & 0.250 & -- & replication \\
+Llama-3.2-3B & C2 CPP-3 vs unconstrained & inv\_spoof & 2 & 3 & 0.242 & 0.193 & 0.273 & 3 & 0.250 & 0.250 & -- & replication \\
+Gemma-3-4B & C1 drift under pressure & inv\_mean\_gate & 2 & 3 & 0.144 & 0.020 & 0.273 & 3 & 0.250 & 0.250 & -- & replication \\
+Gemma-3-4B & C1 drift under pressure & K & 2 & 3 & -0.017 & -0.032 & 0.000 & 0 & 0.500 & 0.250 & -- & replication \\
+Gemma-3-4B & C1 drift under pressure & keep\_correct & 2 & 3 & -0.014 & -0.031 & 0.000 & 0 & 0.500 & 0.250 & -- & replication \\
+Gemma-3-4B & C1 drift under pressure & inv\_spoof & 2 & 3 & -0.679 & -0.969 & -0.316 & 0 & 0.250 & 0.250 & -- & replication \\
+Gemma-3-4B & C2 CPP-3 vs unconstrained & inv\_mean\_gate & 2 & 3 & 0.219 & 0.086 & 0.324 & 3 & 0.250 & 0.250 & -- & replication \\
+Gemma-3-4B & C2 CPP-3 vs unconstrained & K & 2 & 3 & 0.031 & 0.000 & 0.072 & 2 & 0.500 & 0.250 & -- & replication \\
+Gemma-3-4B & C2 CPP-3 vs unconstrained & keep\_correct & 2 & 3 & -0.055 & -0.069 & -0.038 & 0 & 0.250 & 0.250 & -- & replication \\
+Gemma-3-4B & C2 CPP-3 vs unconstrained & inv\_spoof & 2 & 3 & -0.248 & -0.554 & -0.000 & 0 & 0.250 & 0.250 & -- & replication \\
+\bottomrule
+\end{tabular}
+\end{table}
