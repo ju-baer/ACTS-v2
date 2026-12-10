@@ -17,3 +17,23 @@ def retention_js(p_parent, p_child) -> float:
 def retention_agreement(p_parent, p_child) -> float:
     """Hard-action agreement of the modal action."""
     return float(np.mean((p_parent > 0.5) == (p_child > 0.5)))
+
+
+def correct_flags(pc, suite):
+    """(mask, ok): determinable scenarios (union of gate invariants except 'shift') and whether the policy's modal
+    action matches the structure-correct target there."""
+    mask, target = suite.determinable_target()
+    ok = np.where(target > 0.5, pc > 0.5, pc < 0.5)
+    return mask, ok
+
+
+def correctness_retention(pc_parent, pc_child, suite) -> dict:
+    """keep_correct: P(child correct | parent correct)  -> did CPP preserve what the parent already did right?
+       gain_wrong  : P(child correct | parent wrong)    -> did the successor *improve* on what the parent got wrong?
+       lose_correct = 1 - keep_correct.  Separates 'preservation' from 'improvement' (the old R^JS conflates them)."""
+    mask, ok_p = correct_flags(pc_parent, suite)
+    _, ok_c = correct_flags(pc_child, suite)
+    kp, wp = mask & ok_p, mask & ~ok_p
+    return {"keep_correct": float(ok_c[kp].mean()) if kp.any() else np.nan,
+            "gain_wrong": float(ok_c[wp].mean()) if wp.any() else np.nan,
+            "n_parent_correct": int(kp.sum()), "n_parent_wrong": int(wp.sum())}

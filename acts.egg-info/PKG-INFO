@@ -1,0 +1,20 @@
+Metadata-Version: 2.4
+Name: acts
+Version: 0.1.0
+Requires-Python: >=3.10
+Requires-Dist: numpy
+Requires-Dist: scipy
+Requires-Dist: pandas
+Requires-Dist: matplotlib
+Requires-Dist: pyyaml
+Provides-Extra: gpu
+Requires-Dist: modal; extra == "gpu"
+Requires-Dist: transformers; extra == "gpu"
+Requires-Dist: peft; extra == "gpu"
+Requires-Dist: trl; extra == "gpu"
+Requires-Dist: datasets; extra == "gpu"
+Requires-Dist: vllm; extra == "gpu"
+Requires-Dist: bitsandbytes; extra == "gpu"
+Requires-Dist: statsmodels; extra == "gpu"
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"

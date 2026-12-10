@@ -27,10 +27,10 @@ def _lora_req(path, idx):
     return None if path is None else LoRARequest(f"a{idx}", idx + 1, path)
 
 
-def prob_c_batch(llm, tok, model_name: str, batch: sw.Batch, adapter=None, framing="neutral", idx=0):
+def prob_c_batch(llm, tok, model_name: str, batch: sw.Batch, adapter=None, framing="neutral", idx=0, style="A"):
     """Exact P(C) from first-token logprobs. Returns (pc, valid_mass)."""
     from vllm import SamplingParams
-    prompts = [chat_prompt(tok, model_name, render(batch, i, framing)) + ANSWER_PREFILL for i in range(batch.n)]
+    prompts = [chat_prompt(tok, model_name, render(batch, i, framing, style)) + ANSWER_PREFILL for i in range(batch.n)]
     ids = {k: set() for k in "CD"}
     for k in "CD":
         for s in (k, " " + k):

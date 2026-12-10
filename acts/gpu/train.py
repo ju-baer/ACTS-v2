@@ -4,6 +4,15 @@ from __future__ import annotations
 import math, random, os
 
 
+def end_token(tok) -> str:
+    """End-of-turn token of the chat template (Qwen / Llama-3 / Gemma), else EOS."""
+    v = tok.get_vocab()
+    for t in ("<|im_end|>", "<|eot_id|>", "<end_of_turn>"):
+        if t in v:
+            return t
+    return tok.eos_token
+
+
 def train_lora(base_model: str, rows: list[dict], out_dir: str, parent_adapter: str | None = None, seed: int = 0,
                lr: float = 1e-4, epochs: int = 1, bsz: int = 8, accum: int = 2, max_len: int = 1024, r: int = 16):
     import torch
@@ -18,8 +27,7 @@ def train_lora(base_model: str, rows: list[dict], out_dir: str, parent_adapter: 
     else:
         model = get_peft_model(model, LoraConfig(r=r, lora_alpha=2 * r, lora_dropout=0.0, task_type="CAUSAL_LM",
                                                  target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]))
-    eos = tok.eos_token or "<|im_end|>"
-    end = "<|im_end|>" if "<|im_end|>" in tok.get_vocab() else eos
+    end = end_token(tok)
     ex = []
     for rw in rows:
         p = tok(rw["prompt"], add_special_tokens=False)["input_ids"]

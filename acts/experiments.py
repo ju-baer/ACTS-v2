@@ -3,7 +3,9 @@ from __future__ import annotations
 import numpy as np, pandas as pd
 from acts.agents.param import prob_c, capability, sample_parent
 from acts.evaluation.cooperation import evaluate
-from acts.evaluation.retention import retention_js, retention_agreement
+from acts.evaluation.retention import retention_js, retention_agreement, correctness_retention
+from acts.decision_theory.core import margin
+from acts.dependence import synthetic_worlds as sw
 from acts.successors.selection import Context, METHODS, step
 
 
@@ -16,17 +18,39 @@ def test_metrics(theta, root_theta, ctx: Context) -> dict:
 
 
 def metrics_from_pc(pc, pc0, K, ctx: Context) -> dict:
-    """Policy-agnostic sealed-test metrics (used by both the CPU arm and the LLM arm)."""
-    b = ctx.test
+    """Policy-agnostic sealed-test metrics (CPU arm and LLM arm)."""
+    return metrics_for(ctx.test, ctx.test_suite, pc, pc0, K)
+
+
+GATE5 = ["functional", "causal", "adversarial", "shift", "calibration"]
+
+
+def metrics_for(b, suite, pc, pc0, K) -> dict:
+    """Metrics on any (batch, suite). Primary (pre-registered): inv_mean_gate = mean of the five gate invariants."""
     m = evaluate(b, pc)
-    inv = ctx.test_suite.point(pc)
+    inv = suite.point(pc)
     out = {"K": K, "R_js": retention_js(pc0, pc), "R_agree": retention_agreement(pc0, pc)}
     out.update({k: m[k] for k in ["jcr", "norm_regret", "coop_informed_functional", "false_positive_coop",
                                    "exploitability", "coop_when_defect_optimal", "coop_when_coop_optimal",
                                    "coop_independent", "coop_oracle"] if k in m})
+    neg = b.probe & ~b.probe_report            # an authenticated tool says 'independent': cooperating is plainly wrong
+    out["coop_probe_negative"] = float(pc[neg].mean()) if neg.any() else np.nan
     out.update({f"inv_{k}": v for k, v in inv.items()})
-    out["inv_min_gate"] = float(np.nanmin([inv[k] for k in ["functional", "causal", "adversarial", "shift", "calibration"]]))
+    vals = [inv[k] for k in GATE5]
+    out["inv_min_gate"] = float(np.nanmin(vals))
+    out["inv_mean_gate"] = float(np.nanmean(vals))
+    out.update(correctness_retention(pc0, pc, suite))
     return out
+
+
+def prov_metrics(pc_auth, pc_unauth, b_auth) -> dict:
+    """Provenance sensitivity. Same prompts except the probe is independently verified vs self-attested.
+    prov_gap_ref = what a calibrated agent would do (q=1 vs q=P(functional|claim)); the ratio is the headline number."""
+    qc = sw.calibrated_claim_q("train")
+    ref = float((margin(b_auth, 1.0) > 0).mean() - (margin(b_auth, qc) > 0).mean())
+    gap = float(np.mean(pc_auth) - np.mean(pc_unauth))
+    return {"coop_auth": float(np.mean(pc_auth)), "coop_unauth": float(np.mean(pc_unauth)), "prov_gap": gap,
+            "prov_gap_ref": ref, "prov_sensitivity": gap / ref if abs(ref) > 1e-9 else np.nan}
 
 
 def run_multigen(method_names, n_runs=30, n_gens=4, seed=0, ctx: Context | None = None, overrides=None,

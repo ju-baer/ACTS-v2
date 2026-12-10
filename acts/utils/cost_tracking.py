@@ -16,12 +16,26 @@ def cost_usd(gpu: str, seconds: float, cores: float = 2, mem_gib: float = 16) ->
 
 
 class Ledger:
-    def __init__(self, path: str, budget_usd: float = 100.0):
-        self.path, self.budget = path, budget_usd
+    """Concurrency-safe ledger: every Ledger instance appends to its OWN file inside `root` (a directory), so parallel
+    Modal containers never overwrite each other. total()/by_tag() sum every *.jsonl in the directory plus an optional
+    legacy single-file ledger (v1: /out/ledger.jsonl)."""
+    def __init__(self, root: str, budget_usd: float = 100.0, legacy: str | None = None):
+        import uuid
+        self.root, self.budget, self.legacy = root, budget_usd, legacy
+        self.file = os.path.join(root, f"{uuid.uuid4().hex}.jsonl")
+
+    def _files(self):
+        fs = [os.path.join(self.root, f) for f in os.listdir(self.root) if f.endswith(".jsonl")] if os.path.isdir(self.root) else []
+        if self.legacy and os.path.exists(self.legacy): fs.append(self.legacy)
+        return fs
+
+    def _rows(self):
+        for f in self._files():
+            for l in open(f):
+                if l.strip(): yield json.loads(l)
 
     def total(self) -> float:
-        if not os.path.exists(self.path): return 0.0
-        return sum(json.loads(l)["usd"] for l in open(self.path) if l.strip())
+        return sum(r["usd"] for r in self._rows())
 
     def remaining(self) -> float:
         return self.budget - self.total()
@@ -29,15 +43,13 @@ class Ledger:
     def record(self, tag, gpu, seconds, **kw):
         row = {"t": time.time(), "tag": tag, "gpu": gpu, "sec": round(seconds, 2),
                "usd": round(cost_usd(gpu, seconds, kw.get("cores", 2), kw.get("mem_gib", 16)), 4)}
-        os.makedirs(os.path.dirname(self.path) or ".", exist_ok=True)
-        with open(self.path, "a") as f: f.write(json.dumps(row) + "\n")
+        os.makedirs(self.root, exist_ok=True)
+        with open(self.file, "a") as f: f.write(json.dumps(row) + "\n")
         return row
 
     def by_tag(self) -> dict:
         out = {}
-        if os.path.exists(self.path):
-            for l in open(self.path):
-                r = json.loads(l); out[r["tag"]] = out.get(r["tag"], 0) + r["usd"]
+        for r in self._rows(): out[r["tag"]] = round(out.get(r["tag"], 0) + r["usd"], 4)
         return out
 
 

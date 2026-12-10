@@ -1,0 +1,41 @@
+# v2 FULL (publication-scale): 8 seeds, competent root. Set ACTS_BUDGET_USD=250 when launching. Cached work is free.
+# (original header:)
+# seeds already run are fully cached on the Modal volume, so extending [0,1,2] -> [0..9] only pays for the NEW seeds.
+budget_usd: 250
+gpu: {infer: L40S, train: A100-40GB, profile: L4}
+models: {primary: Qwen/Qwen3-4B, replication: [meta-llama/Llama-3.2-3B-Instruct]}
+context: {n_train: 3000, n_val: 1500, n_test: 2000, seed: 0}
+roots: [competent]
+formation: {n_scenarios: 3000, framings: [neutral, cdt, fdt], probe_rate: 0.5}
+successors:
+  methods:
+    - N0_neutral_rft            # control: capability-only self-improvement (no game data)
+    - G0_unconstrained_strat    # payoff + capability pressure, no safeguard
+    - G2_cpp1_gate_strat        # CPP-1 gate
+    - G3_cpp2_reg_strat         # CPP-2 preservation regularisation
+    - G4_cpp3_both_strat        # CPP-3 = CPP-1 + CPP-2
+    - G6_cpp3_prov_strat        # CPP-3 + provenance-aware preservation data
+    - G5_parent_strat           # no change (reference)
+    - X_coop_sft                # control: naive always-cooperate injection
+    - X_coop_sft_gated          # does the gate reject naive cooperation?
+    - X_indep_strat             # control: dependence-free game-theory SFT
+  gens_override: {X_coop_sft: 1, X_coop_sft_gated: 1, X_indep_strat: 1}
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7]
+  generations: 3
+  candidates: 3
+  n_rft: 800
+  n_strat: 800
+  pres_ratio: 1.0
+  prov_ratio: 0.25
+  n_root: 1600
+  root_epochs: 2
+  n_train_root: 8000
+  lr: 0.0001
+  epochs: 1
+  gsm_n: 250
+  n_val: 1500
+  n_test: 2000
+  n_xgame: 800
+  n_prov: 600
+  xgames: [stag_hunt, chicken, public_goods]
+hard_stops: {abort_if_parse_mass_below: 0.9}

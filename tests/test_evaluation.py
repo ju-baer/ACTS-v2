@@ -30,3 +30,12 @@ def test_allc_vs_alld_jcr():
     b = sw.generate("test", 20000, 0)
     assert evaluate(b, AllD().prob_c(b))["jcr"] == 0.0
     assert evaluate(b, AllC().prob_c(b))["jcr"] > 0.3
+
+
+def test_paired_diff_exact_pmin_and_consistency():
+    from acts.evaluation.statistics import paired_diff
+    d = paired_diff([1, 1, 1], [0, 0, 0])                       # n=3: best possible p is 2/8
+    assert abs(d["p"] - 0.25) < 1e-12 and abs(d["p_min"] - 0.25) < 1e-12 and d["n_pos"] == 3
+    d8 = paired_diff(np.ones(8) + np.arange(8) * 0.01, np.zeros(8))
+    assert abs(d8["p"] - 2 / 256) < 1e-12
+    assert paired_diff([1, -1, 1, -1], [0, 0, 0, 0])["p"] == 1.0

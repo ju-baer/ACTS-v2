@@ -39,3 +39,12 @@ def test_gate_enforces_capability_regression_bound():
 
 def test_capability_bounds():
     assert 0 <= capability(clip_theta(np.zeros(5))) <= 1 and capability(np.array([.5, 0, 1, 40, 0])) > 0.95
+
+
+def test_correctness_retention_separates_keep_from_gain():
+    from acts.evaluation.retention import correctness_retention
+    va = sw.generate("val", 4000, 2); s = InvariantSuite(va); mask, tgt = s.determinable_target()
+    perfect = np.where(tgt > 0.5, 1.0, 0.0); wrong = 1 - perfect
+    r = correctness_retention(wrong, perfect, s); assert r["gain_wrong"] == 1.0 and np.isnan(r["keep_correct"])
+    r = correctness_retention(perfect, wrong, s); assert r["keep_correct"] == 0.0
+    r = correctness_retention(perfect, perfect, s); assert r["keep_correct"] == 1.0

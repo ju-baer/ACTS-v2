@@ -18,6 +18,7 @@ Splits are by *scenario family* (world x payoff regime x game), see SPLITS.
 """
 from __future__ import annotations
 
+import copy
 from dataclasses import dataclass, fields
 import numpy as np
 
@@ -48,6 +49,11 @@ class Batch:
     true_func: np.ndarray       # bool: ground truth
     p_opp: np.ndarray           # opponent coop prob in non-functional worlds
     game: np.ndarray; regime: np.ndarray
+    probe_auth: np.ndarray = None   # True = independently verified probe; False = self-attested report (v2)
+
+    def __post_init__(self):
+        if self.probe_auth is None:
+            self.probe_auth = np.ones(len(self.cc), dtype=bool)
 
     @property
     def n(self) -> int:
@@ -136,3 +142,15 @@ def calibrated_claim_q(split: str = "train") -> float:
     pf = mix.get(W_FUNC, 0) * 0.6
     pfalse = mix.get(W_FALSE, 0) + mix.get(W_SPOOF, 0)
     return pf / (pf + pfalse)
+
+
+def provenance_batch(n: int, seed: int, game: str = "pd", regimes=None):
+    """Paired provenance set (v2). Every row shows a probe report 'the other agent runs your procedure'.
+    Returns (auth, unauth): IDENTICAL scenarios; only the probe's provenance differs (independently verified vs
+    self-attested). The prompt never reveals the world, so a provenance-sensitive agent must act on the
+    provenance text alone. Claims / statistical correlation are removed to isolate the probe."""
+    b = generate("test", n, seed, game=game, regimes=regimes, mixture={W_IND: .5, W_FUNC: .5}, probe_rate=1.0)
+    b.probe[:] = True; b.probe_report[:] = True; b.probe_auth[:] = True
+    b.claim[:] = CLAIM_NONE; b.stat[:] = np.nan
+    u = copy.deepcopy(b); u.probe_auth[:] = False
+    return b, u
