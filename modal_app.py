@@ -307,8 +307,9 @@ def orchestrate_job(cfg: dict, model: str, roots: list, stage: str = ""):
                                  cand_override=s.get("cand_override", {}), method_seeds=s.get("method_seeds", {}))
         vol.commit()
 
-
-@app.function(image=cpu_image, volumes=VOLS, secrets=SECRETS, timeout=48 * 3600, cpu=2, memory=8192)
+# @app.function(image=cpu_image, volumes=VOLS, secrets=SECRETS, timeout=24 * 3600, cpu=2, memory=8192)
+# def workshop_job(cfg: dict, models: list, skip_stage0: bool = False):
+@app.function(image=cpu_image, volumes=VOLS, secrets=SECRETS, timeout=24 * 3600, cpu=2, memory=8192)
 def workshop_job(cfg: dict, models: list, skip_stage0: bool = False):
     """Everything for the workshop paper, in order, under ONE cumulative cap (stops at 97% of ACTS_BUDGET_USD):
        stage 0 (reeval, rewind, repair on cached v1 adapters) -> stage A (Qwen seeds 3-7) -> replication models (base root).
