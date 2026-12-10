@@ -79,7 +79,8 @@ def completeness(df, expect_seeds, final, methods=None):
     for root, g in df.groupby("root"):
         for m, h in g.groupby("method"):
             if methods and m not in methods: continue
-            mg = h.gen.max(); got = set(h[h.gen == mg].seed.astype(int))
+            mg = min(int(h.gen.max()), final); got = set(h[h.gen == mg].seed.astype(int))
+            # mg = h.gen.max(); got = set(h[h.gen == mg].seed.astype(int))
             rows.append({"root": root, "method": m, "max_gen": int(mg), "n_seeds": len(got),
                          "missing_seeds": sorted(set(expect_seeds) - got) or "", "complete": set(expect_seeds) <= got})
     return pd.DataFrame(rows)

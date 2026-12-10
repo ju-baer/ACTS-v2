@@ -1,4 +1,4 @@
 root,method,max_gen,n_seeds,missing_seeds,complete
-base,G0_unconstrained_strat,3,3,"[3, 4, 5, 6, 7]",False
-base,G4_cpp3_both_strat,3,3,"[3, 4, 5, 6, 7]",False
-base,G5_parent_strat,3,3,"[3, 4, 5, 6, 7]",False
+base,G0_unconstrained_strat,2,8,,True
+base,G4_cpp3_both_strat,2,8,,True
+base,G5_parent_strat,2,8,,True
